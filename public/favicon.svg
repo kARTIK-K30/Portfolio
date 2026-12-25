@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="armorGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1b1c22"/>
+      <stop offset="100%" stop-color="#090a0d"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7d682"/>
+      <stop offset="50%" stop-color="#d9a441"/>
+      <stop offset="100%" stop-color="#8c5f18"/>
+    </linearGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4d6"/>
+      <stop offset="45%" stop-color="#ff993b"/>
+      <stop offset="100%" stop-color="#c9231b" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5L32 3Z" fill="url(#armorGrad)" stroke="url(#goldRim)" stroke-width="2.5"/>
+  <path d="M32 8L52 19.5V44.5L32 56L12 44.5V19.5L32 8Z" stroke="#c9231b" stroke-width="1.5" stroke-opacity="0.85"/>
+  <circle cx="32" cy="32" r="14" fill="url(#coreGlow)" opacity="0.5"/>
+  <path d="M21 20V44M21 32L31 20M25.5 27L31.5 44M36 20V44M36 32L46 20M40.5 27L46.5 44" stroke="#f6dfa0" stroke-width="2.8" stroke-linecap="square" stroke-linejoin="miter"/>
+</svg>

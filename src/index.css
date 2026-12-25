@@ -1,0 +1,360 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", sans-serif;
+  --font-sans: "Manrope", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-obsidian: #070709;
+  --color-charcoal: #0d0e13;
+  --color-gunmetal: #14161d;
+  --color-armor: #1a1c24;
+  --color-crimson: #c9231b;
+  --color-crimson-bright: #e6392e;
+  --color-gold: #d9a441;
+  --color-gold-bright: #f4d078;
+  --color-amber-core: #ff8c32;
+}
+
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #070709;
+  --bg-surface: #111218;
+  --bg-surface-elevated: #171922;
+  --border-gold: rgba(217, 164, 65, 0.22);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --crimson: #c9231b;
+  --gold: #d9a441;
+  --gold-bright: #f4d078;
+  --amber: #ff8c32;
+}
+
+html {
+  background-color: var(--bg-obsidian);
+  color: #f2efe9;
+  font-family: var(--font-sans);
+  scroll-padding-top: 84px;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background-color: var(--bg-obsidian);
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(201, 35, 27, 0.12), transparent 60%),
+    radial-gradient(ellipse 60% 40% at 85% 30%, rgba(255, 140, 50, 0.06), transparent 65%);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070709;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #4b1d1b, #5e471e);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #c9231b, #d9a441);
+}
+
+/* Metallic brushed text gradient */
+.text-metallic-gold {
+  background: linear-gradient(
+    180deg,
+    #fff7e2 0%,
+    #f2cf7c 32%,
+    #d49b35 66%,
+    #8e5e18 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metallic-titanium {
+  background: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #e8e4dc 38%,
+    #aba59c 74%,
+    #6e6a65 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-metallic-crimson {
+  background: linear-gradient(
+    180deg,
+    #ff9868 0%,
+    #e6392e 48%,
+    #8e140f 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dimensional armor panel surface */
+.armor-panel {
+  position: relative;
+  background:
+    linear-gradient(160deg, rgba(28, 30, 39, 0.92) 0%, rgba(13, 14, 19, 0.96) 100%);
+  border: 1px solid rgba(217, 164, 65, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.08),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.65),
+    0 20px 50px -24px rgba(0, 0, 0, 0.85);
+}
+
+.armor-panel-interactive {
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.armor-panel-interactive:hover {
+  border-color: rgba(244, 208, 120, 0.38);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 240, 200, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 24px 60px -24px rgba(201, 35, 27, 0.25);
+}
+
+/* Subtle chamfered corners for Stark armor aesthetic */
+.chamfer-card {
+  clip-path: polygon(
+    0 14px,
+    14px 0,
+    calc(100% - 14px) 0,
+    100% 14px,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+}
+
+.chamfer-sm {
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px)
+  );
+}
+
+/* Delicate technical micro-grid background */
+.hud-grid-bg {
+  background-image:
+    linear-gradient(rgba(217, 164, 65, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(217, 164, 65, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Animated gradient light sweep */
+@keyframes light-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+  }
+}
+
+.light-sweep-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.light-sweep-host::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(244, 208, 120, 0.08) 45%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 140, 50, 0.06) 55%,
+    transparent 100%
+  );
+  transform: translateX(-120%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.light-sweep-host:hover::after {
+  animation: light-sweep 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* HUD line shimmer */
+@keyframes hud-line-drift {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-hud-line {
+  animation: hud-line-drift 5.5s linear infinite;
+}
+
+/* Arc reactor smooth rotations */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.reactor-spin-outer {
+  animation: spin-slow var(--outer-dur, 42s) linear infinite;
+}
+
+.reactor-spin-mid {
+  animation: spin-reverse var(--mid-dur, 28s) linear infinite;
+}
+
+.reactor-spin-inner {
+  animation: spin-slow var(--inner-dur, 18s) linear infinite;
+}
+
+.reactor-spin-core {
+  animation: spin-reverse var(--core-dur, 11s) linear infinite;
+}
+
+/* Pulse glow for core */
+@keyframes core-breathe {
+  0%, 100% {
+    opacity: 0.78;
+    transform: scale(0.97);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.reactor-core-breathe {
+  animation: core-breathe var(--breathe-dur, 3.6s) ease-in-out infinite;
+}
+
+/* Motion paused class toggled by user or reduced-motion */
+.motion-paused .reactor-spin-outer,
+.motion-paused .reactor-spin-mid,
+.motion-paused .reactor-spin-inner,
+.motion-paused .reactor-spin-core,
+.motion-paused .reactor-core-breathe,
+.motion-paused .animate-hud-line,
+.motion-paused .animate-hud-scan {
+  animation-play-state: paused !important;
+}
+
+.motion-paused .light-sweep-host:hover::after {
+  animation: none !important;
+}
+
+/* Subtle vertical holographic HUD scanning line */
+@keyframes hud-scan-sweep {
+  0% {
+    transform: translateY(-20vh);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.45;
+  }
+  88% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(105vh);
+    opacity: 0;
+  }
+}
+
+.animate-hud-scan {
+  animation: hud-scan-sweep 9.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Expanding repulsor shockwave pulse on Overdrive trigger */
+@keyframes repulsor-wave {
+  0% {
+    transform: scale(0.35);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.animate-repulsor-wave {
+  animation: repulsor-wave 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle hexagonal Avengers armor texture overlay */
+.hex-armor-bg {
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(217, 164, 65, 0.045) 1px, transparent 1px),
+    radial-gradient(circle at 75% 75%, rgba(201, 35, 27, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+/* Global Overdrive armor enhancement */
+.overdrive-active .armor-panel {
+  border-color: rgba(255, 166, 74, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 170, 0.14),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.7),
+    0 20px 55px -24px rgba(201, 35, 27, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reactor-spin-outer,
+  .reactor-spin-mid,
+  .reactor-spin-inner,
+  .reactor-spin-core,
+  .reactor-core-breathe,
+  .animate-hud-line,
+  .animate-hud-scan,
+  .animate-repulsor-wave {
+    animation: none !important;
+  }
+  .light-sweep-host:hover::after {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #f4d078;
+  outline-offset: 3px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
